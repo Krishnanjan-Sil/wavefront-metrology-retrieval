@@ -69,3 +69,17 @@ Classical 2D FFT carrier-fringe demodulation + `skimage.restoration.unwrap_phase
 - **Dense fringes / aliasing:** When local wavefront slopes approach the carrier frequency, the first-order sideband overlaps with DC or higher harmonics, causing bandpass truncation artifacts.
 
 **How the differentiable solvers help:** By warm-starting from the classical estimate and optimizing directly against the cosine intensity forward model with mask-aware TV/smoothness regularization, the PyTorch and JAX/Optax solvers suppress high-frequency noise and heal localized unwrapping tears without violating physical fringe consistency.
+
+## Author
+
+**Krishnanjan Sil**
+
+## References & Citations
+
+1. Dube, B. D. (2019). *prysm: A Python optics module*. Journal of Open Source Software, 4(37), 1352. https://doi.org/10.21105/joss.01352
+2. Takeda, M., Ina, H., & Kobayashi, S. (1982). *Fourier-transform method of fringe-pattern analysis for computer-based topography and interferometry*. Journal of the Optical Society of America, 72(1), 156–160.
+3. Herráez, M. A., Burton, D. R., Lalor, M. J., & Gdeisat, M. A. (2002). *Fast two-dimensional phase-unwrapping algorithm based on sorting by reliability following a noncontinuous path*. Applied Optics, 41(35), 7437–7444. (`skimage.restoration.unwrap_phase`)
+4. Malacara, D. (Ed.). (2007). *Optical Shop Testing* (3rd ed.). John Wiley & Sons.
+5. Paszke, A., et al. (2019). *PyTorch: An Imperative Style, High-Performance Deep Learning Library*. NeurIPS.
+6. Bradbury, J., et al. (2018). *JAX: composable transformations of Python+NumPy programs*; DeepMind Optax.
+
