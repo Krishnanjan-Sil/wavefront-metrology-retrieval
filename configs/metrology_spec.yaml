@@ -1,0 +1,46 @@
+# Metrology System & Simulation Specification
+# Designed for Fizeau/Twyman-Green interferometry & EUV/DUV-inspired aberration budgets
+
+optics:
+  wavelength_nm: 632.8          # HeNe laser reference wavelength (nm)
+  pupil_radius_mm: 5.0          # Clear aperture radius (mm)
+  n_samples: 256                # Pupil grid resolution (N x N)
+  numerical_aperture: 0.25      # System NA for PSF / MTF evaluation
+  tilt_waves_x: 12.0            # Carrier fringe tilt along x (waves across radius)
+  tilt_waves_y: 0.0             # Carrier fringe tilt along y (waves across radius)
+
+aberrations:
+  # Fringe/Noll-like (n, m) Zernike coefficients in waves
+  # Covers astigmatism, coma, spherical, trefoil
+  zernike_coeffs_waves:
+    "(2, -2)": 0.12
+    "(2, 2)": 0.25
+    "(3, -1)": -0.15
+    "(3, 1)": 0.08
+    "(4, 0)": 0.10
+    "(3, 3)": -0.06
+  mid_spatial_ripple_waves: 0.02  # Mid-spatial-frequency (MSF) sinusoidal ripple amplitude
+  mid_spatial_freq_cycles: 6.0    # Cycles across pupil radius
+
+noise:
+  snr_db_levels: [15.0, 25.0, 35.0]
+  default_snr_db: 25.0
+  occlusion_fraction: 0.0         # Optional central obscuration or dust-speckle mask
+
+solvers:
+  torch_gs:
+    lr: 0.05
+    steps: 250
+    tv_weight: 0.01
+    l2_residual_weight: 0.005
+    max_zernike_n: 4
+  jax_pinn:
+    lr: 0.03
+    steps: 200
+    smoothness_weight: 0.015
+    max_zernike_n: 4
+
+benchmark:
+  n_trials: 20                    # Monte Carlo seeds per SNR level (increase to 50-200 on GPU)
+  base_seed: 42
+  acceptance_rms_nm: 15.0         # Pass/fail metrology acceptance threshold (nm)
